@@ -104,13 +104,13 @@ DifModel >> stepSynchronous [
 	"diffusion of pheromoes (evaporation and synchronous diffusion), then activities of the ants"
 
 	<control>
-	self cells do: [ :a |
+	self askAll: self cells toDo: [ :a |
 			a evaporate.
 			a diffuse ].
-	self cells do: [ :a | a updateQuantity ].
+	self askAll: self cells toDo: [ :a | a updateQuantity ].
 	
 	"activities of the ants"
-	self ants do: [ :a | a step ]
+	self askAll: self ants toDo: [ :a | a step ]
 ]
 
 { #category : 'control' }
@@ -120,13 +120,13 @@ DifModel >> stepSynchronously [
 	"diffusion of pheromoes (evaporation and synchronous diffusion), then activities of the ants"
 
 	<control>
-	self cells do: [ :a |
+	self askAll: self cells toDo: [ :a |
 			a evaporate.
 			a diffuse ].
-	self cells do: [ :a | a updateQuantity ].
+	self askAll: self cells toDo: [ :a | a updateQuantity ].
 	
 	"activities of the ants"
-	self ants do: [ :a | a step ]
+	self askAll: self ants toDo: [ :a | a step ]
 ]
 
 { #category : 'control' }
@@ -136,11 +136,11 @@ DifModel >> stepSynchronouslyJump [
 	"diffusion of pheromoes (evaporation and synchronous diffusion), then activities of the ants"
 
 	<control>
-	self cells do: [ :a |
+	self askAll: self cells toDo: [ :a |
 			a evaporate.
 			a diffuse ].
-	self cells do: [ :a | a updateQuantity ].
+	self askAll: self cells toDo: [ :a | a updateQuantity ].
 	
 	"activities of the ants"
-	self ants do: [ :a | a stepJump]
+	self askAll: self ants toDo: [ :a | a stepJump]
 ]
